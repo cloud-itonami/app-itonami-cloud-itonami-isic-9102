@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-910-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9102",
+  "ontologySha256": "e107bdbb0cf8842f012e317568b4ee971f08c27dc28a7fe27b6b02d57b235f4d",
+  "ontologyMetadataSha256": "29ec9e65c69606569e2b584c9100f2d6043256c4958ddcb4a66017d573d7612a",
+  "sdkTreeSha256": "161c77317fc75b9c5352dae4abdbed01364eff183df1d9d8628c9817b8103b85",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e4846e7047836ce4a41f222e8e84c26b0ac6c6f80467fc58f640913b3db68093"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "96b075fe21b5cc5836d4b8036174903ae7493efa24c9b483c447835c9c7ad58f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2ad9e4527f7eb37088619569dc6748cdff3cb86368c3276b392a9371cf7bb18d"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeItemDeaccession.ts",
+      "sha256": "18f6840b37bc465aa6f40176c8bb5b13b55fafee9014e6d0e5dac6fb4678d596"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeItemLoan.ts",
+      "sha256": "ba41af3e4b59d410e6a26228f5aa9b16aee9081bce759b650cfab9a4b4343cbf"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCollectionItem.ts",
+      "sha256": "007ff3a6142021c7f0cda6e91d711ffd0a7cbe010f8a5ed86560ef9b7ce4b120"
+    },
+    {
+      "path": "sdk/ontology/actions/screenIncidentReport.ts",
+      "sha256": "017dda7da5a0cfe69a497e7e435be9aaf25a4ad734c7fdb34d3ab6f4671f1086"
+    },
+    {
+      "path": "sdk/ontology/actions/submitJurisdictionReview.ts",
+      "sha256": "132d9ffb3a5c250317ff50e5673d9ed078e6935848e4bbfad46406176ecae4e1"
+    },
+    {
+      "path": "sdk/ontology/actions/updateHeritageSiteStatus.ts",
+      "sha256": "9468cc20d35e3595405e8768cbb4fb11fea34e08685e8d39aefcb41f7f0acae0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "14926d96dc9062dc4b732318ff273d55a14d88ca1026402e7ec907d309221121"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5d6d96d1ed382b30b0366cc3d8645d4a74c2671bbf32501990c81e3188e136f0"
+    },
+    {
+      "path": "sdk/ontology/objects/CollectionItem.ts",
+      "sha256": "d09279a374e7551c4e9e258a177dcedc576ed7b8a91711212e24e6544b41b4a3"
+    },
+    {
+      "path": "sdk/ontology/objects/DeaccessionRecord.ts",
+      "sha256": "c85ccf6888982a39a60e5638680ad96318e1ac556b8e8cf8ecb55a045ab28ce4"
+    },
+    {
+      "path": "sdk/ontology/objects/HeritageSite.ts",
+      "sha256": "af810843ba627c37a9fb9d28b06efde71b4582c7dbaef4a9643cd1e4b4f4dcb1"
+    },
+    {
+      "path": "sdk/ontology/objects/IncidentScreening.ts",
+      "sha256": "955496cc46be08fe85baa08235f07f77e74b036bb7b091286a43751f61651048"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "bb1156ae5a937a1e9662f1dfa61da3d793a46832c0924fa101b13539dec2039e"
+    },
+    {
+      "path": "sdk/ontology/objects/LoanAgreement.ts",
+      "sha256": "c6198d86508b687e4383f0d25f7c036f7a7e5528fff4793e146581f316450011"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
