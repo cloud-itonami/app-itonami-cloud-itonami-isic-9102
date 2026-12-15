@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9102
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.museumheritageoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9102")
+  (:iri-base "https://itonami.cloud/ns/museum-heritage-operations#")
+
+  (class :museum-heritage-operations/CollectionItem
+    (:extends [:kotoba/Resource])
+    (:implements [:museum-heritage-operations/DomainGovernedArtifact])
+    (:primary-key :museum-heritage-operations/entityId)
+    (:required [:museum-heritage-operations/entityId :museum-heritage-operations/catalogNumber :museum-heritage-operations/itemTitle :museum-heritage-operations/acquisitionDate :museum-heritage-operations/provenanceSummary :museum-heritage-operations/conditionGrade :museum-heritage-operations/estimatedValue])
+    (:invariant "A CollectionItem cannot transition to active status without a non-null catalogNumber and a recorded acquisitionDate.")
+    (:meaning "Enforces that every new collection item passes through catalog assignment, provenance documentation, and condition grading before becoming a"))
+
+  (class :museum-heritage-operations/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:museum-heritage-operations/DomainGovernedArtifact])
+    (:primary-key :museum-heritage-operations/entityId)
+    (:required [:museum-heritage-operations/entityId :museum-heritage-operations/assessmentDate :museum-heritage-operations/regulatoryBody :museum-heritage-operations/jurisdictionScope :museum-heritage-operations/complianceStatus :museum-heritage-operations/reviewerNotes])
+    (:invariant "Any ActionType targeting CollectionItem or HeritageSite requires an associated JurisdictionAssessment with complianceStatus of 'compliant' o")
+    (:meaning "Ensures that no collection item or heritage site operation proceeds without a current, non-expired jurisdiction assessment on file."))
+
+  (class :museum-heritage-operations/IncidentScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:museum-heritage-operations/DomainGovernedArtifact])
+    (:primary-key :museum-heritage-operations/entityId)
+    (:required [:museum-heritage-operations/entityId :museum-heritage-operations/incidentDate :museum-heritage-operations/incidentType :museum-heritage-operations/severityLevel :museum-heritage-operations/screeningStatus :museum-heritage-operations/screeningOfficer])
+    (:invariant "No LoanAgreement or DeaccessionRecord may be finalized for an item with an open IncidentScreening of severityLevel >= 3.")
+    (:meaning "Routes incident screenings above severity level 3 to the collections-governor for mandatory review before any loan or deaccession action can"))
+
+  (class :museum-heritage-operations/LoanAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:museum-heritage-operations/DomainGovernedArtifact])
+    (:primary-key :museum-heritage-operations/entityId)
+    (:required [:museum-heritage-operations/entityId :museum-heritage-operations/loanStartDate :museum-heritage-operations/loanEndDate :museum-heritage-operations/receivingInstitution :museum-heritage-operations/insuranceCoverage :museum-heritage-operations/finalizationStatus])
+    (:invariant "A LoanAgreement cannot reach 'closed' status unless finalizationStatus is 'returned' and insuranceCoverage >= estimatedValue of the loaned i")
+    (:meaning "Validates that all loaned items are returned in acceptable condition and that insurance coverage matches the appraised value at the time of"))
+
+  (class :museum-heritage-operations/DeaccessionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:museum-heritage-operations/DomainGovernedArtifact])
+    (:primary-key :museum-heritage-operations/entityId)
+    (:required [:museum-heritage-operations/entityId :museum-heritage-operations/deaccessionDate :museum-heritage-operations/disposalMethod :museum-heritage-operations/proceedsAmount :museum-heritage-operations/boardApprovalDate :museum-heritage-operations/finalizationStatus])
+    (:invariant "A DeaccessionRecord cannot transition to 'executed' status unless boardApprovalDate is non-null and precedes deaccessionDate.")
+    (:meaning "Requires documented board approval before any deaccession record can be executed, ensuring governance oversight of collection reductions."))
+
+  (class :museum-heritage-operations/HeritageSite
+    (:extends [:kotoba/Resource])
+    (:implements [:museum-heritage-operations/DomainGovernedArtifact])
+    (:primary-key :museum-heritage-operations/entityId)
+    (:required [:museum-heritage-operations/entityId :museum-heritage-operations/siteName :museum-heritage-operations/locationCoordinates :museum-heritage-operations/designationYear :museum-heritage-operations/operatingStatus :museum-heritage-operations/visitorCapacity])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical location or building recognized as having historical, cultural, or architectural significance."))
+
+  (relation :museum-heritage-operations/itemHasJurisdictionAssessment
+    (:from :museum-heritage-operations/CollectionItem)
+    (:to :museum-heritage-operations/JurisdictionAssessment)
+    (:foreign-key :museum-heritage-operations/entityId))
+
+  (relation :museum-heritage-operations/itemHasIncidentScreening
+    (:from :museum-heritage-operations/CollectionItem)
+    (:to :museum-heritage-operations/IncidentScreening)
+    (:foreign-key :museum-heritage-operations/entityId))
+
+  (relation :museum-heritage-operations/itemSubjectToLoan
+    (:from :museum-heritage-operations/CollectionItem)
+    (:to :museum-heritage-operations/LoanAgreement)
+    (:foreign-key :museum-heritage-operations/entityId))
+
+  (relation :museum-heritage-operations/itemSubjectToDeaccession
+    (:from :museum-heritage-operations/CollectionItem)
+    (:to :museum-heritage-operations/DeaccessionRecord)
+    (:foreign-key :museum-heritage-operations/entityId))
+
+  (relation :museum-heritage-operations/siteContainsCollectionItem
+    (:from :museum-heritage-operations/HeritageSite)
+    (:to :museum-heritage-operations/CollectionItem)
+    (:foreign-key :museum-heritage-operations/entityId))
+
+  (action :museum-heritage-operations/register-collection-item
+    (:target :museum-heritage-operations/CollectionItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new collection item record with catalog number, provenance summary, and initial condition grade upon physical intake."))
+
+  (action :museum-heritage-operations/submit-jurisdiction-review
+    (:target :museum-heritage-operations/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a jurisdiction assessment for a collection item or heritage site, routing to the appropriate regulatory body for evaluation."))
+
+  (action :museum-heritage-operations/screen-incident-report
+    (:target :museum-heritage-operations/IncidentScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a new incident against a collection item or site and triggers the screening workflow with severity classification."))
+
+  (action :museum-heritage-operations/finalize-item-loan
+    (:target :museum-heritage-operations/LoanAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Completes the loan finalization process by verifying item return condition, updating insurance status, and closing the agreement."))
+
+  (action :museum-heritage-operations/finalize-item-deaccession
+    (:target :museum-heritage-operations/DeaccessionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the final deaccession step after board approval, updating the item's deaccessioned flag and recording disposal outcome."))
+
+  (action :museum-heritage-operations/update-heritage-site-status
+    (:target :museum-heritage-operations/HeritageSite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Changes the operational status of a heritage site, such as opening for public access or closing for restoration."))
+
+)
