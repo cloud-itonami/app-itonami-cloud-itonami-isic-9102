@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CollectionItem } from './CollectionItem.js';
+import type { Isic9102SchemeEntry } from './Isic9102SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HeritageSite {
+export namespace Isic9102Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'designationYear'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'locationCoordinates'
-    | 'operatingStatus'
-    | 'siteName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'visitorCapacity';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly collectionItems: CollectionItem.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9102SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace HeritageSite {
     /**
      *   property status: active
      *
-     *   display name: 'DesignationYear'
-     */
-    readonly designationYear: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,21 +70,39 @@ export namespace HeritageSite {
     /**
      *   property status: active
      *
-     *   display name: 'LocationCoordinates'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly locationCoordinates: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatingStatus'
+     *   display name: 'ReceiptId'
      */
-    readonly operatingStatus: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace HeritageSite {
     /**
      *   property status: active
      *
-     *   display name: 'VisitorCapacity'
+     *   display name: 'VerifiedAt'
      */
-    readonly visitorCapacity: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HeritageSite, HeritageSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9102Receipt, Isic9102Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HeritageSite.Props = keyof HeritageSite.Props,
-  > = $Osdk.Instance<HeritageSite, OPTIONS, K>;
+    K extends keyof Isic9102Receipt.Props = keyof Isic9102Receipt.Props,
+  > = $Osdk.Instance<Isic9102Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HeritageSite.Props = keyof HeritageSite.Props,
+    K extends keyof Isic9102Receipt.Props = keyof Isic9102Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HeritageSite extends $ObjectTypeDefinition {
+export interface Isic9102Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HeritageSite';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9102Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HeritageSite.ObjectSet;
-    props: HeritageSite.Props;
-    linksType: HeritageSite.Links;
-    strictProps: HeritageSite.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HeritageSite';
-    description: 'A physical location or building recognized as having historical, cultural, or architectural significance.';
-    displayName: 'Heritage Site';
+    objectSet: Isic9102Receipt.ObjectSet;
+    props: Isic9102Receipt.Props;
+    linksType: Isic9102Receipt.Links;
+    strictProps: Isic9102Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9102Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9102.';
+    displayName: 'ISIC-9102 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface HeritageSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      collectionItems: $ObjectMetadata.Link<CollectionItem, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic9102SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface HeritageSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DesignationYear'
-       */
-      designationYear: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +205,39 @@ export interface HeritageSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocationCoordinates'
+       *   display name: 'OntologyVerificationState'
        */
-      locationCoordinates: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatingStatus'
+       *   display name: 'ReceiptId'
        */
-      operatingStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface HeritageSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VisitorCapacity'
+       *   display name: 'VerifiedAt'
        */
-      visitorCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HeritageSite';
+    rid: 'ri.Isic9102Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HeritageSite = {
+export const Isic9102Receipt = {
   type: 'object',
-  apiName: 'HeritageSite',
+  apiName: 'Isic9102Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HeritageSite',
+    rid: 'ri.Isic9102Receipt',
   },
-} satisfies HeritageSite & { internalDoNotUseMetadata: { rid: string } } as HeritageSite;
+} satisfies Isic9102Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9102Receipt;
