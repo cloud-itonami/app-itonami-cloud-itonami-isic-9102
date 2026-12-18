@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-9102" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-910-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.museumheritageoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic9102" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic9102" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Museum Heritage Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC Rev.5 9102 museum and historical-site operations covering collection intake, jurisdiction assessment, incident screening, loan finalization, and deaccession workflows." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/museum-heritage-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-9102 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-9102: cloud-itonami-isic-9102" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic9102ToRepositoryAnchor",
+    "fromObject": "Isic9102SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic9102ToCanonicalParent",
+    "fromObject": "Isic9102SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 11 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-9102-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "CollectionItem": "entityId",
-  "JurisdictionAssessment": "entityId",
-  "IncidentScreening": "entityId",
-  "LoanAgreement": "entityId",
-  "DeaccessionRecord": "entityId",
-  "HeritageSite": "entityId"
+  "Isic9102SchemeEntry": "schemeEntryId",
+  "Isic9102ConceptNode": "conceptNodeId",
+  "Isic9102CrosswalkEdge": "crosswalkEdgeId",
+  "Isic9102Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-collection-item": {
-    "objectType": "CollectionItem",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic9102SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "submit-jurisdiction-review": {
-    "objectType": "JurisdictionAssessment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic9102ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "screen-incident-report": {
-    "objectType": "IncidentScreening",
-    "primaryKey": "entityId"
-  },
-  "finalize-item-loan": {
-    "objectType": "LoanAgreement",
-    "primaryKey": "entityId"
-  },
-  "finalize-item-deaccession": {
-    "objectType": "DeaccessionRecord",
-    "primaryKey": "entityId"
-  },
-  "update-heritage-site-status": {
-    "objectType": "HeritageSite",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic9102CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
